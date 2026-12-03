@@ -222,6 +222,45 @@ $("salir").onclick = async () => {
   $("salir").hidden = true;
   volver();
 };
+
+  const cambiarClave = document.createElement("button");
+cambiarClave.textContent = "Cambiar contraseña";
+cambiarClave.type = "button";
+
+const botonSalir = document.getElementById("salir");
+botonSalir.before(cambiarClave);
+
+function mostrarCambio() {
+  cambiarClave.hidden = botonSalir.hidden;
+}
+
+new MutationObserver(mostrarCambio).observe(
+  botonSalir, { attributes: true }
+);
+
+mostrarCambio();
+
+cambiarClave.onclick = async () => {
+  const nueva = prompt("Nueva contraseña (mínimo 12 caracteres):");
+
+  if (nueva === null) return;
+
+  if (nueva.length < 12) {
+    alert("Debes utilizar al menos 12 caracteres.");
+    return;
+  }
+
+  const { error } = await cliente.auth.updateUser({
+    password: nueva
+  });
+
+  if (error) {
+    alert(error.message);
+  } else {
+    alert("Contraseña actualizada correctamente.");
+  }
+};
+
 </script>
 </body>
 </html>
